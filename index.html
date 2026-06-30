@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFOTEC 2026 - Informática para Internet</title>
+    <!-- Tailwind CSS para um design responsivo e moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome para compatibilidade de ícones de redes sociais -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Lucide Icons para elementos de acessibilidade adicionais -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link class="rounded-md" rel="shortcut icon" href="assets/infologo.svg" type="image/x-icon">
+    <style>
+        /* DEFINIÇÃO DA PALETA DE CORES DE ACORDO COM O COOLORS */
+        /* https://coolors.co/palette/f72585-7209b7-3a0ca3-4361ee-4cc9f0 */
+        :root {
+            --color-pink: #f72585;
+            --color-purple: #7209b7;
+            --color-indigo: #3a0ca3;
+            --color-blue: #4361ee;
+            --color-cyan: #4cc9f0;
+            
+            /* Tema Escuro (Padrão) */
+            --bg-primary: #0a051b;
+            --bg-secondary: #140b36;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --card-bg: rgba(20, 11, 54, 0.65);
+            --border-color: rgba(76, 201, 240, 0.25);
+            --text-muted-bg: rgba(58, 12, 163, 0.25);
+            --dragon-glow: rgba(76, 201, 240, 0.35);
+            
+            /* Fundos dos Menus e Rodapé adaptáveis */
+            --header-bg: rgba(20, 11, 54, 0.25);
+            --footer-bg: rgba(10, 5, 27, 0.95);
+            --nav-mobile-bg: rgba(10, 5, 27, 0.95);
+            
+            /* Botões de Exposições no Tema Escuro */
+            --btn-bg: #1c1917;
+            --btn-hover-bg: var(--color-pink);
+            --btn-text: #ffffff;
+        }
+
+        [data-theme="light"] {
+            /* Tema Claro */
+            --bg-primary: #f8fafc;
+            --bg-secondary: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --border-color: rgba(67, 97, 238, 0.3);
+            --text-muted-bg: rgba(67, 97, 238, 0.12);
+            --dragon-glow: rgba(247, 37, 133, 0.15);
+            
+            /* Fundos dos Menus e Rodapé no Tema Claro */
+            --header-bg: rgba(241, 245, 249, 0.85);
+            --footer-bg: rgba(226, 232, 240, 0.95);
+            --nav-mobile-bg: rgba(241, 245, 249, 0.95);
+            
+            /* Botões de Exposições no Tema Claro */
+            --btn-bg: #2d2d2d;
+            --btn-hover-bg: var(--color-blue);
+            --btn-text: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Efeito de brilho de fundo cyber */
+        .neon-glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--color-purple) 0%, transparent 70%);
+            filter: blur(90px);
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .neon-glow-cyan {
+            background: radial-gradient(circle, var(--color-cyan) 0%, transparent 70%);
+            right: 5%;
+            top: 15%;
+        }
+
+        /* Estilização Premium dos Cards Baseados no Site Oficial */
+        .project-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-pink), var(--color-purple), var(--color-cyan));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--color-cyan);
+            box-shadow: 0 20px 40px rgba(76, 201, 240, 0.25), 
+                        0 0 20px rgba(247, 37, 133, 0.05);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Moldura de Vídeo Neon */
+        .video-container {
+            border: 4px solid var(--color-pink);
+            box-shadow: 0 0 20px rgba(247, 37, 133, 0.35);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .video-container:hover {
+            border-color: var(--color-cyan);
+            box-shadow: 0 0 25px rgba(76, 201, 240, 0.55);
+            transform: scale(1.01);
+        }
+
+        .video-description {
+            background-color: var(--text-muted-bg);
+            border-left: 4px solid var(--color-pink);
+            color: var(--text-secondary);
+        }
+
+        /* Botão Tema */
+        .theme-toggle-btn {
+            background: linear-gradient(135deg, var(--color-indigo), var(--color-purple));
+            color: white;
+            transition: all 0.2s ease;
+        }
+
+        /* Animação do Dragão Mascote */
+        .floating-dragon {
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px var(--dragon-glow));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(1.5deg); }
+        }
+
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: var(--color-pink);
+            font-weight: bold;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Menu active lines */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--color-cyan);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            color: var(--color-cyan);
+        }
+
+        /* Estilo do botão de Exposições (idêntico ao original, porém com hover neon) */
+        .expo-btn {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            transition: all 0.3s ease;
+        }
+        .expo-btn:hover {
+            background-color: var(--btn-hover-bg);
+            box-shadow: 0 0 12px var(--btn-hover-bg);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden flex flex-col justify-between">
+
+    <!-- Nebulosas de Iluminação de Fundo -->
+    <div class="neon-glow left-10 top-10"></div>
+    <div class="neon-glow neon-glow-cyan"></div>
+
+    <!-- CABEÇALHO / HEADER (Utilizando variáveis dinâmicas de fundo e borda) -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-opacity-80 border-b py-4 px-6 md:px-12 flex justify-between items-center transition-all duration-300" style="background-color: var(--header-bg); border-color: var(--border-color);">
+        <div class="flex items-center gap-3">
+            <!-- LOGOTIPO DA INFOTEC ORIGINAL (Apenas a imagem, sem o texto duplicado) -->
+            <div class="flex items-center">
+                <img src="assets/infotec.svg" alt="imagem da logo" class="h-10 w-auto object-contain" onerror="this.style.display='none';">
+            </div>
+        </div>
+
+        <!-- Navegação Principal: Curso, Exposições e Contato -->
+        <nav class="hidden md:flex items-center gap-8 font-semibold text-sm tracking-wide">
+            <a href="#fetec" class="nav-link text-inherit">FETEC</a>
+            <a href="#curso" class="nav-link text-inherit">Curso</a>
+            <a href="#exposicoes" class="nav-link text-inherit">Exposições</a>
+            <a href="#contato" class="nav-link text-inherit">Contato</a>
+        </nav>
+
+        <!-- Barra de Acessibilidade, Tema e Menu Mobile -->
+        <div class="flex items-center gap-4">
+            <button id="theme-toggle" class="theme-toggle-btn p-2.5 rounded-full flex items-center justify-center" aria-label="Alternar Tema" title="Alternar Tema">
+                <i data-lucide="sun" id="theme-icon-sun" class="w-5 h-5 hidden"></i>
+                <i data-lucide="moon" id="theme-icon-moon" class="w-5 h-5"></i>
+            </button>
+            <button id="menu-toggle-btn" class="md:hidden p-2 text-inherit" aria-label="Abrir Menu">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile Integrado (Com fundo adaptável) -->
+    <div id="mobile-menu" class="hidden fixed inset-0 z-40 backdrop-blur-lg flex flex-col items-center justify-center gap-8 text-xl font-bold md:hidden transition-all duration-300" style="background-color: var(--nav-mobile-bg);">
+        <button id="menu-close-btn" class="absolute top-5 right-6 p-2" aria-label="Fechar Menu">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="#fetec" class="mobile-nav-item hover:text-[#4cc9f0]">FETEC</a>
+        <a href="#curso" class="mobile-nav-item hover:text-[#4cc9f0]">Curso</a>
+        <a href="#exposicoes" class="mobile-nav-item hover:text-[#4cc9f0]">Exposições</a>
+        <a href="#contato" class="mobile-nav-item hover:text-[#4cc9f0]">Contato</a>
+    </div>
+
+    <!-- ÁREA PRINCIPAL / HERO -->
+    <main class="flex-grow container mx-auto px-6 py-12 md:py-16 relative z-10 flex flex-col items-center">
+        
+        <!-- Grid de Boas-vindas com o Dragão da FETEC e Animação de Digitação -->
+        <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16 text-left">
+            <div class="lg:col-span-7 flex flex-col items-start">
+                <span class="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest border border-pink-500 mb-6 inline-block text-pink-500 bg-pink-500/10">
+                    FETEC Darcy Pereira de Moraes
+                </span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-6 leading-tight">
+                    Descubra a Inovação <br class="hidden md:inline">e a Tecnologia na <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#f72585] via-[#7209b7] to-[#4cc9f0]">
+                        Vitrine Virtual 2026
+                    </span>
+                </h1>
+                
+                <!-- Frases animadas -->
+                <div class="h-16 flex items-center mb-8">
+                    <p class="text-lg md:text-xl font-medium opacity-90">
+                        <span id="typed-text" class="typing-cursor text-slate-300 font-mono"></span>
+                    </p>
+                </div>
+                
+                <a href="#exposicoes" class="px-8 py-4 rounded-xl font-bold text-white tracking-wide transition-all duration-300 transform hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(247,37,133,0.4)] flex items-center gap-2" style="background: linear-gradient(135deg, var(--color-pink), var(--color-purple));">
+                    Ver Projetos <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+            <!-- Mascote Dragão FETEC Geométrico nas Cores Oficiais -->
+            <div class="lg:col-span-5 flex justify-center items-center relative">
+                <div class="absolute w-72 h-72 rounded-full opacity-20 blur-3xl pointer-events-none" style="background: linear-gradient(135deg, var(--color-pink), var(--color-cyan));"></div>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" class="w-72 md:w-96 h-auto floating-dragon select-none" aria-label="Mascote Dragão da FETEC">
+                    <defs>
+                        <linearGradient id="gradPinkPurple" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f72585" /><stop offset="100%" stop-color="#7209b7" /></linearGradient>
+                        <linearGradient id="gradBlueCyan" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4361ee" /><stop offset="100%" stop-color="#4cc9f0" /></linearGradient>
+                        <linearGradient id="gradDeep" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7209b7" /><stop offset="100%" stop-color="#3a0ca3" /></linearGradient>
+                    </defs>
+                    <path d="M 180,180 C 140,110 100,100 80,120 C 90,140 120,170 160,200 Z" fill="url(#gradPinkPurple)" />
+                    <path d="M 320,180 C 360,110 400,100 420,120 C 410,140 380,170 340,200 Z" fill="url(#gradPinkPurple)" />
+                    <path d="M 195,190 C 175,140 150,130 140,140 C 150,155 170,175 185,200 Z" fill="url(#gradBlueCyan)" />
+                    <path d="M 305,190 C 325,140 350,130 360,140 C 350,155 330,175 315,200 Z" fill="url(#gradBlueCyan)" />
+                    <polygon points="120,250 80,290 140,300" fill="url(#gradDeep)" />
+                    <polygon points="380,250 420,290 360,300" fill="url(#gradDeep)" />
+                    <polygon points="250,130 170,220 330,220" fill="url(#gradDeep)" />
+                    <polygon points="170,220 140,320 250,370 170,300" fill="url(#gradPinkPurple)" />
+                    <polygon points="330,220 360,320 250,370 330,300" fill="url(#gradPinkPurple)" />
+                    <polygon points="250,280 200,380 250,440" fill="url(#gradDeep)" />
+                    <polygon points="250,280 300,380 250,440" fill="url(#gradDeep)" />
+                    <polygon points="185,255 225,260 210,275" fill="#4cc9f0" />
+                    <polygon points="315,255 275,260 290,275" fill="#4cc9f0" />
+                    <path d="M 175,250 L 225,258 L 240,250" stroke="#f72585" stroke-width="3" fill="none" />
+                    <path d="M 325,250 L 275,258 L 260,250" stroke="#f72585" stroke-width="3" fill="none" />
+                    <polygon points="215,390 225,415 230,390" fill="#f8fafc" />
+                    <polygon points="285,390 275,415 270,390" fill="#f8fafc" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- SEÇÃO: FETEC (Logo Oficial assets/FETEC.svg Restaurada) -->
+        <section id="fetec" class="w-full max-w-6xl mx-auto mt-12 mb-16 scroll-mt-24">
+            <div class="project-card p-6 md:p-8 flex flex-col md:flex-row gap-8 items-center">
+                <div class="w-full md:w-1/3 flex justify-center">
+                    <!-- LOGO FETEC ORIGINAL -->
+                    <img src="assets/FETEC.svg" alt="logo fetec" class="max-h-36 w-auto object-contain" onerror="this.src='https://raw.githubusercontent.com/fetecdarcy/infotec2025/main/assets/FETEC.svg';">
+                </div>
+                <div class="w-full md:w-2/3 text-left">
+                    <h2 class="text-2xl md:text-3xl font-extrabold mb-4 border-l-4 border-[#f72585] pl-4">A FETEC</h2>
+                    <p class="leading-relaxed text-sm md:text-base opacity-90 mb-6">
+                        A FETEC é um evento promovido pela Etec Darcy Pereira de Moraes (Itapetininga - SP) e conta com a
+                        participação de Professores e Alunos para exposição de projetos, experimentos e apresentações.<br><br>
+                        Este site foi desenvolvido pelos alunos do 1º, 2º e 3º ano do curso Ensino Médio integrado ao Técnico em <i>Informática
+                        para Internet</i>, de modo a proporcionar ao público uma "exposição virtual" dos Projetos e Jogos
+                        desenvolvidos no decorrer do ano.
+                    </p>
+                    <a href="https://fetecdarcy.github.io/landingpage-fetec2025/" target="_blank" class="px-6 py-2.5 rounded-lg text-sm font-bold text-white transition-all duration-300 hover:shadow-[0_0_15px_rgba(76,201,240,0.3)] inline-block" style="background: linear-gradient(135deg, var(--color-indigo), var(--color-purple));">
+                        Saiba mais <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: CURSO (Informações e Vídeo Original Integrados) -->
+        <section id="curso" class="w-full max-w-6xl mx-auto mt-12 mb-16 scroll-mt-24">
+            <h2 class="text-2xl md:text-3xl font-extrabold mb-8 text-left border-l-4 border-[#7209b7] pl-4">
+                Informática para Internet
+            </h2>
+            <div class="project-card p-6 md:p-8 flex flex-col lg:flex-row gap-8 items-stretch">
+                <!-- Lado Esquerdo: Vídeo de Apresentação Original do Curso -->
+                <div class="w-full lg:w-1/2 flex flex-col justify-center">
+                    <div class="video-container relative aspect-video bg-black flex items-center justify-center">
+                        <iframe 
+                            class="w-full h-full absolute inset-0" 
+                            src="https://www.youtube.com/embed/DdQQlsltrQs" 
+                            title="YouTube video player" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            referrerpolicy="strict-origin-when-cross-origin" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Lado Direito: Descrição do Curso (Com fundo sutil da paleta) -->
+                <div class="w-full lg:w-1/2 flex flex-col justify-between text-left">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#f72585]/20 text-[#f72585] mb-3 inline-block">
+                            Sobre o curso
+                        </span>
+                        <h3 class="text-2xl font-bold mb-4">Desenvolvimento e Inovação</h3>
+                        <div class="video-description p-5 rounded-lg mb-6 leading-relaxed">
+                            <p class="text-sm md:text-base leading-relaxed">
+                                O curso <i>Informática para Internet</i> prepara o aluno para o desenvolvimento de websites, aplicativos
+                                e-commerce e serviços relacionados, além de fornecer uma base sólida em tecnologias de programação, banco de
+                                dados e desenvolvimento web. O curso promove habilidades essenciais para a sociedade atual. Vem ser Etec!
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-dashed border-slate-700/50">
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-300">#HTML5</span>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-300">#TailwindCSS</span>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-300">#JavaScript</span>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-300">#PHP</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: AS 6 EXPOSIÇÕES (Limpa, sem as imagens, apenas os cards com os botões de Saiba mais) -->
+        <section id="exposicoes" class="w-full max-w-6xl mx-auto mt-12 scroll-mt-24">
+            <h2 class="text-2xl md:text-3xl font-extrabold mb-8 text-left border-l-4 border-[#4cc9f0] pl-4">
+                Exposições
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Expo 1: Scratch -->
+                <div class="project-card flex flex-col justify-between text-center p-6 pb-8">
+                    <div>
+                        <span class="text-[#f72585] text-xs font-bold tracking-widest uppercase block mb-1">Desenvolvimento / Jogos</span>
+                        <h3 class="text-xl font-bold mb-3">Scratch</h3>
+                        <p class="text-sm opacity-80 leading-relaxed mb-6">Jogos diversos desenvolvidos no Scratch</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a href="https://tavernf.github.io/scratchFetec/?classId=c6af9f25-f24a-40c1-a965-c255e58e8c64&assignmentId=8038706a-d8e9-40b2-9cb1-9293a20190b9&submissionId=cee6d9f2-fc96-513a-1a38-16f6d33ec50d#redes" target="_blank" class="expo-btn px-8 py-2 rounded-md text-sm font-semibold tracking-wide">
+                            Saiba mais
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Expo 2: Qual é a Música? -->
+                <div class="project-card flex flex-col justify-between text-center p-6 pb-8">
+                    <div>
+                        <span class="text-[#7209b7] text-xs font-bold tracking-widest uppercase block mb-1">Interatividade / Áudio</span>
+                        <h3 class="text-xl font-bold mb-3">Qual é a Música?</h3>
+                        <p class="text-sm opacity-80 leading-relaxed mb-6">Projeto interativo que desafia os participantes a identificarem músicas.</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a href="https://jucdreis.github.io/disney-musicas" target="_blank" class="expo-btn px-8 py-2 rounded-md text-sm font-semibold tracking-wide">
+                            Saiba mais
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Expo 3: Hilo Cards -->
+                <div class="project-card flex flex-col justify-between text-center p-6 pb-8">
+                    <div>
+                        <span class="text-[#4361ee] text-xs font-bold tracking-widest uppercase block mb-1">Estratégia / Card Game</span>
+                        <h3 class="text-xl font-bold mb-3">Hilo Cards</h3>
+                        <p class="text-sm opacity-80 leading-relaxed mb-6">Jogo de cartas estratégico (solo ou multiplayer) com decks de 20 cartas. Cada carta tem efeito e custo de energia. Jogadores começam com 40 pontos de vida e vencem ao zerar a do oponente..</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a href="https://mlkhilo.github.io/hilo-cards/?fbclid=PAb21jcANKjh5leHRuA2FlbQIxMQABp8DnzI17LA4Y5rGiJSauopifNelmCSI-J9bEIezSnBdZ3Pnug-jXf_3ZiVDr_aem_lIrI5MazvrlS27ycsbkk_Q" target="_blank" class="expo-btn px-8 py-2 rounded-md text-sm font-semibold tracking-wide">
+                            Saiba mais
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Expo 4: Teste de Temperamento -->
+                <div class="project-card flex flex-col justify-between text-center p-6 pb-8">
+                    <div>
+                        <span class="text-[#4cc9f0] text-xs font-bold tracking-widest uppercase block mb-1">Ferramenta / Comportamental</span>
+                        <h3 class="text-xl font-bold mb-3">Teste de Temperamento</h3>
+                        <p class="text-sm opacity-80 leading-relaxed mb-6">Uma ferramenta para descobrir o temperamento pessoal com base em respostas simples.</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a href="https://matzhen.github.io/Projeto-FETEC/?classId=15c5af82-c6ca-48ee-960f-2c20cecbab59&assignmentId=dd9af1f4-26f9-4c8d-9b86-26625dc99a76&submissionId=8b2b52d0-3d57-bcb6-9c7d-f60b9ded146a" target="_blank" class="expo-btn px-8 py-2 rounded-md text-sm font-semibold tracking-wide">
+                            Saiba mais
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Expo 5: Teste Vocacional -->
+                <div class="project-card flex flex-col justify-between text-center p-6 pb-8">
+                    <div>
+                        <span class="text-[#f72585] text-xs font-bold tracking-widest uppercase block mb-1">Orientação Acadêmica</span>
+                        <h3 class="text-xl font-bold mb-3">Teste Vocacional</h3>
+                        <p class="text-sm opacity-80 leading-relaxed mb-6">Descubra sua área de atuação com base em suas preferências.</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a href="https://livcarsu.github.io/VocacaoPolar/" target="_blank" class="expo-btn px-8 py-2 rounded-md text-sm font-semibold tracking-wide">
+                            Saiba mais
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Expo 6: Robótica -->
+                <div class="project-card flex flex-col justify-between text-center p-6 pb-8">
+                    <div>
+                        <span class="text-[#7209b7] text-xs font-bold tracking-widest uppercase block mb-1">Hardware / Programação</span>
+                        <h3 class="text-xl font-bold mb-3">Robótica</h3>
+                        <p class="text-sm opacity-80 leading-relaxed mb-6">Projeto de robótica com programação e construção de protótipos.</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <a href="https://fetecdarcy.github.io/roboticadje" target="_blank" class="expo-btn px-8 py-2 rounded-md text-sm font-semibold tracking-wide">
+                            Saiba mais
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ / FOOTER (Apenas a logo, com texto limpo e adaptável sem redundância) -->
+    <footer id="contato" class="mt-20 border-t py-12 scroll-mt-24 transition-all duration-300" style="background-color: var(--footer-bg); border-color: var(--border-color);">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-left flex items-center gap-4">
+                <!-- Logotipo original no footer -->
+                <img src="assets/infotec.svg" alt="logo Infotec" class="h-10 w-auto object-contain" onerror="this.style.display='none';">
+            </div>
+            
+            <!-- Redes Sociais com links reais atualizados (Herdam a cor de texto do tema automaticamente) -->
+            <div class="flex gap-6 text-xl">
+                <a href="https://www.facebook.com/etec.darcy.pereira.de.moraes.2025" target="_blank" class="hover:text-[#4cc9f0] transition-colors" aria-label="Facebook da Etec">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/etecdarcypereira?igsh=MWdubDEwOGNnMWJpcw==" target="_blank" class="hover:text-[#f72585] transition-colors" aria-label="Instagram da Etec">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+        <div class="text-center text-[11px] opacity-60 mt-8">
+            &copy; 2026 Etec Darcy Pereira de Moraes - Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- LÓGICA DE COMPORTAMENTO INTERATIVO -->
+    <script>
+        // Inicialização de Ícones Lucide
+        lucide.createIcons();
+
+        // 1. Controle de Tema (Dark / Light Mode) integrado com as cores neon customizadas e backgrounds adaptativos
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('theme-icon-sun');
+        const moonIcon = document.getElementById('theme-icon-moon');
+        
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        updateThemeIcons(currentTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            let newTheme = theme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcons(newTheme);
+        });
+
+        function updateThemeIcons(theme) {
+            if (theme === 'dark') {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                
+                // Variáveis base do tema escuro
+                document.body.style.setProperty('--bg-primary', '#0a051b');
+                document.body.style.setProperty('--text-primary', '#f8fafc');
+                document.body.style.setProperty('--text-secondary', '#cbd5e1');
+                document.body.style.setProperty('--dragon-glow', 'rgba(76, 201, 240, 0.35)');
+                
+                // Garantir que os menus e rodapé sigam o padrão escuro
+                document.body.style.setProperty('--header-bg', 'rgba(20, 11, 54, 0.25)');
+                document.body.style.setProperty('--footer-bg', 'rgba(10, 5, 27, 0.95)');
+                document.body.style.setProperty('--nav-mobile-bg', 'rgba(10, 5, 27, 0.95)');
+                document.body.style.setProperty('--border-color', 'rgba(76, 201, 240, 0.25)');
+            } else {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                
+                // Variáveis base do tema claro
+                document.body.style.setProperty('--bg-primary', '#f8fafc');
+                document.body.style.setProperty('--text-primary', '#0f172a');
+                document.body.style.setProperty('--text-secondary', '#334155');
+                document.body.style.setProperty('--dragon-glow', 'rgba(247, 37, 133, 0.15)');
+                
+                // Garantir que os menus e rodapé passem para o fundo claro de alto contraste
+                document.body.style.setProperty('--header-bg', 'rgba(241, 245, 249, 0.85)');
+                document.body.style.setProperty('--footer-bg', 'rgba(226, 232, 240, 0.95)');
+                document.body.style.setProperty('--nav-mobile-bg', 'rgba(241, 245, 249, 0.95)');
+                document.body.style.setProperty('--border-color', 'rgba(67, 97, 238, 0.3)');
+            }
+        }
+
+        // 2. Menu Mobile Toggle (Navegação para celular)
+        const menuToggleBtn = document.getElementById('menu-toggle-btn');
+        const menuCloseBtn = document.getElementById('menu-close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileItems = document.querySelectorAll('.mobile-nav-item');
+
+        menuToggleBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+
+        menuCloseBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+        mobileItems.forEach(item => {
+            item.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. Efeito de Escrita Automática (Typewriter) com as frases solicitadas
+        const phrases = [
+            "Conheça o futuro do desenvolvimento web.",
+            "Projetos inovadores e sistemas práticos.",
+            "Tecnologia desenvolvida inteiramente por alunos."
+        ];
+        
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedTextSpan = document.getElementById('typed-text');
+        const typingDelay = 80;
+        const erasingDelay = 40;
+        const newPhraseDelay = 2200;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                typedTextSpan.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedTextSpan.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let delay = isDeleting ? erasingDelay : typingDelay;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                delay = newPhraseDelay;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                delay = 400;
+            }
+
+            setTimeout(type, delay);
+        }
+
+        // Iniciar digitação automática
+        document.addEventListener("DOMContentLoaded", function() {
+            setTimeout(type, 800);
+        });
+    </script>
+</body>
+</html>
